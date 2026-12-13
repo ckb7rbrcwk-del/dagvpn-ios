@@ -1,0 +1,67 @@
+
+{
+  "app_name": "DAGVPN",
+  "protocol": "WireGuard",
+  "servers": [
+    {
+      "country": "France",
+      "city": "Paris",
+      "status": "planned",
+      "endpoint": ""
+    },
+    {
+      "country": "Germany",
+      "city": "Frankfurt",
+      "status": "planned",
+      "endpoint": ""
+    },
+    {
+      "country": "Netherlands",
+      "city": "Amsterdam",
+      "status": "planned",
+      "endpoint": ""
+    },
+    {
+      "country": "United States",
+      "city": "New York",
+      "status": "planned",
+      "endpoint": ""
+    },
+    {
+      "country": "United Kingdom",
+      "city": "London",
+      "status": "planned",
+      "endpoint": ""
+    },
+    {
+      "country": "Japan",
+      "city": "Tokyo",
+      "status": "planned",
+      "endpoint": ""
+    },
+    {
+      "country": "Turkey",
+      "city": "Istanbul",
+      "status": "planned",
+      "endpoint": ""
+    },
+    {
+      "country": "Poland",
+      "city": "Warsaw",
+      "status": "planned",
+      "endpoint": ""
+    },
+    {
+      "country": "Spain",
+      "city": "Madrid",
+      "status": "planned",
+      "endpoint": ""
+    },
+    {
+      "country": "Italy",
+      "city": "Milan",
+      "status": "planned",
+      "endpoint": ""
+    }
+  ]
+}
