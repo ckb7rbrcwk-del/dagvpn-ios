@@ -1,0 +1,69 @@
+
+const SERVERS = [
+  { id: "fr-paris", country: "France", city: "Paris", status: "planned" },
+  { id: "de-frankfurt", country: "Germany", city: "Frankfurt", status: "planned" },
+  { id: "nl-amsterdam", country: "Netherlands", city: "Amsterdam", status: "planned" },
+  { id: "us-new-york", country: "United States", city: "New York", status: "planned" },
+  { id: "uk-london", country: "United Kingdom", city: "London", status: "planned" },
+  { id: "jp-tokyo", country: "Japan", city: "Tokyo", status: "planned" },
+  { id: "tr-istanbul", country: "Turkey", city: "Istanbul", status: "planned" },
+  { id: "pl-warsaw", country: "Poland", city: "Warsaw", status: "planned" },
+  { id: "es-madrid", country: "Spain", city: "Madrid", status: "planned" },
+  { id: "it-milan", country: "Italy", city: "Milan", status: "planned" }
+];
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data, null, 2), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type"
+    }
+  });
+}
+
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, {
+        headers: {
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "GET, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type"
+        }
+      });
+    }
+
+    if (request.method !== "GET") {
+      return json({ error: "Method not allowed" }, 405);
+    }
+
+    if (url.pathname === "/") {
+      return json({
+        app: "DAGVPN",
+        version: "1.0.0",
+        message: "DAGVPN API is running"
+      });
+    }
+
+    if (url.pathname === "/api/servers") {
+      return json({
+        count: SERVERS.length,
+        servers: SERVERS
+      });
+    }
+
+    if (url.pathname === "/api/health") {
+      return json({
+        status: "ok",
+        service: "DAGVPN API"
+      });
+    }
+
+    return json({ error: "Not found" }, 404);
+  }
+};
