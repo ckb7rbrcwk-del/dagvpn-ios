@@ -1,0 +1,25 @@
+
+name: DAGVPN
+
+options:
+  bundleIdPrefix: com.dagvpn
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  DAGVPN:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Screens
+      - path: Servers
+      - path: Config
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.dagvpn.app
+        PRODUCT_NAME: DAGVPN
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: DAGVPN
