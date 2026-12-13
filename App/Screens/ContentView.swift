@@ -2,7 +2,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var selectedCountry = "France"
+    @State private var selectedCountry = "France — Paris"
     @State private var selectedTab = 0
 
     private let accent = Color(red: 0, green: 0.75, blue: 0.65)
@@ -131,6 +131,8 @@ struct ContentView: View {
 }
 
 private struct ProfileView: View {
+    @Environment(\.openURL) private var openURL
+
     private let accent = Color(red: 0, green: 0.75, blue: 0.65)
 
     var body: some View {
@@ -139,57 +141,131 @@ private struct ProfileView: View {
                 Color.black.ignoresSafeArea()
 
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 22) {
-                        Text("DAGVPN")
-                            .font(.system(size: 30, weight: .bold))
-                            .foregroundColor(accent)
+                    VStack(alignment: .leading, spacing: 20) {
+                        header
 
-                        VStack(alignment: .leading, spacing: 14) {
-                            Text("МОЯ ПОДПИСКА")
-                                .font(.caption)
-                                .foregroundColor(.gray)
+                        accountCard
 
-                            Text("Нет активной подписки")
-                                .font(.title3.bold())
-                                .foregroundColor(.white)
+                        subscriptionCard
 
-                            Divider()
+                        vpnKeyCard
 
-                            infoRow("Тариф", "Не оформлен")
-                            infoRow("Осталось", "—")
-                            infoRow("Аккаунт", "Не авторизован")
-                        }
-                        .padding()
-                        .background(Color(red: 0.07, green: 0.12, blue: 0.11))
-                        .clipShape(RoundedRectangle(cornerRadius: 18))
+                        supportButton
 
-                        VStack(alignment: .leading, spacing: 10) {
-                            Label(
-                                "Демонстрационный режим",
-                                systemImage: "info.circle.fill"
-                            )
-                            .foregroundColor(accent)
-                            .font(.headline)
-
-                            Text("Telegram-авторизация, оплата и выдача VPN-ключей будут добавлены после подключения серверной части.")
-                                .foregroundColor(.gray)
-                                .font(.subheadline)
-                        }
-                        .padding()
-                        .background(Color.white.opacity(0.06))
-                        .clipShape(RoundedRectangle(cornerRadius: 16))
-
-                        Text("DAGVPN • Premium VPN")
-                            .font(.caption)
+                        Text("DAGVPN • YOUR NETWORK. YOUR CONTROL.")
+                            .font(.caption2)
                             .foregroundColor(.gray)
                             .frame(maxWidth: .infinity)
+                            .padding(.top, 10)
                     }
                     .padding()
                 }
             }
-            .navigationTitle("Профиль")
+            .navigationTitle("Личный кабинет")
         }
         .tint(accent)
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("DAGVPN")
+                .font(.system(size: 30, weight: .bold))
+                .foregroundColor(accent)
+
+            Text("Управляйте своим аккаунтом и подпиской")
+                .font(.subheadline)
+                .foregroundColor(.gray)
+        }
+    }
+
+    private var accountCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Label("АККАУНТ", systemImage: "person.crop.circle")
+                .font(.caption.bold())
+                .foregroundColor(accent)
+
+            Text("Telegram не подключён")
+                .font(.title3.bold())
+                .foregroundColor(.white)
+
+            Text("Подключите Telegram, чтобы связать личный кабинет с вашим аккаунтом DAGVPN.")
+                .font(.subheadline)
+                .foregroundColor(.gray)
+
+            Button {
+                openTelegram()
+            } label: {
+                Label("Открыть Telegram", systemImage: "paperplane.fill")
+                    .font(.headline)
+                    .foregroundColor(.black)
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(accent)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+            }
+        }
+        .padding()
+        .background(Color.white.opacity(0.06))
+        .clipShape(RoundedRectangle(cornerRadius: 18))
+    }
+
+    private var subscriptionCard: some View {
+        VStack(alignment: .leading, spacing: 13) {
+            Label("МОЯ ПОДПИСКА", systemImage: "crown.fill")
+                .font(.caption.bold())
+                .foregroundColor(accent)
+
+            Text("Нет активной подписки")
+                .font(.title3.bold())
+                .foregroundColor(.white)
+
+            Divider().overlay(Color.gray.opacity(0.4))
+
+            infoRow("Тариф", "Не оформлен")
+            infoRow("Действует до", "—")
+            infoRow("Осталось дней", "—")
+        }
+        .padding()
+        .background(Color(red: 0.07, green: 0.12, blue: 0.11))
+        .clipShape(RoundedRectangle(cornerRadius: 18))
+    }
+
+    private var vpnKeyCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Label("МОЙ VPN-КЛЮЧ", systemImage: "key.fill")
+                .font(.caption.bold())
+                .foregroundColor(accent)
+
+            Text("Ключ пока не выдан")
+                .font(.headline)
+                .foregroundColor(.white)
+
+            Text("После подключения аккаунта и оформления подписки здесь появится ваша конфигурация VPN.")
+                .font(.subheadline)
+                .foregroundColor(.gray)
+        }
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.white.opacity(0.06))
+        .clipShape(RoundedRectangle(cornerRadius: 18))
+    }
+
+    private var supportButton: some View {
+        Button {
+            if let url = URL(string: "https://t.me/DAGVPN105") {
+                openURL(url)
+            }
+        } label: {
+            Label("Поддержка DAGVPN", systemImage: "headset")
+                .font(.headline)
+                .foregroundColor(accent)
+                .frame(maxWidth: .infinity)
+                .padding()
+                .overlay {
+                    RoundedRectangle(cornerRadius: 12)
+                        .stroke(accent, lineWidth: 1)
+                }
+        }
     }
 
     private func infoRow(_ title: String, _ value: String) -> some View {
@@ -201,6 +277,13 @@ private struct ProfileView: View {
 
             Text(value)
                 .foregroundColor(.white)
+        }
+        .font(.subheadline)
+    }
+
+    private func openTelegram() {
+        if let url = URL(string: "https://t.me/DAGVPN_Official_Bot?start=link_account") {
+            openURL(url)
         }
     }
 }
