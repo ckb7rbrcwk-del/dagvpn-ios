@@ -10,11 +10,17 @@ targets:
   DAGVPN:
     type: application
     platform: iOS
+
     sources:
       - path: App
+        excludes:
+          - README.md
+          - "**/README.md"
       - path: Screens
-      - path: Servers
-      - path: Config
+        excludes:
+          - README.md
+          - "**/README.md"
+
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.dagvpn.app
