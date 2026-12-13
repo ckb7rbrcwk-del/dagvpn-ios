@@ -19,7 +19,7 @@ struct CountriesView: View {
     @State private var isLoading = true
     @State private var errorMessage = ""
 
-    private let apiURL = "ВСТАВЬ_СЮДА_АДРЕС_WORKER/api/servers"
+    private let apiURL = "https://dagvpn-api.muradsamadov1122.workers.dev/api/servers"
 
     var body: some View {
         NavigationStack {
