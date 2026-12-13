@@ -1,22 +1,33 @@
 
-name: DAGVPN iOS Check
+name: DAGVPN iOS Build
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
-  check:
+  build:
     runs-on: macos-latest
 
     steps:
-      - name: Download project
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check Xcode project
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate --spec project.yml
+
+      - name: Build DAGVPN
         run: |
-          echo "Checking DAGVPN files..."
-          find . \( -name "*.xcodeproj" -o -name "*.xcworkspace" \)
-          echo "Checking Swift files..."
-          find . -name "*.swift"
+          xcodebuild \
+            -project DAGVPN.xcodeproj \
+            -scheme DAGVPN \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            build
