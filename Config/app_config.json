@@ -1,0 +1,25 @@
+
+{
+  "app_name": "DAGVPN",
+  "version": "1.0.0",
+  "default_country": "France",
+  "vpn_protocol": "WireGuard",
+  "supported_platforms": [
+    "iOS",
+    "Android",
+    "Windows",
+    "macOS"
+  ],
+  "features": {
+    "auto_connect": true,
+    "kill_switch": true,
+    "dns_protection": true,
+    "whitelist_domains": true,
+    "whitelist_ips": true,
+    "multi_country": true
+  },
+  "subscription": {
+    "enabled": false,
+    "currency": "EUR"
+  }
+}
