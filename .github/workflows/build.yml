@@ -1,0 +1,22 @@
+
+name: DAGVPN iOS Check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: macos-latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Check Xcode project
+        run: |
+          echo "Checking DAGVPN files..."
+          find . \( -name "*.xcodeproj" -o -name "*.xcworkspace" \)
+          echo "Checking Swift files..."
+          find . -name "*.swift"
