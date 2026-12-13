@@ -16,10 +16,6 @@ targets:
         excludes:
           - README.md
           - "**/README.md"
-      - path: Screens
-        excludes:
-          - README.md
-          - "**/README.md"
 
     settings:
       base:
