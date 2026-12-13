@@ -1,40 +1,55 @@
 
 import SwiftUI
 
-struct CountriesView: View {
-    @State private var selectedCountry = "France"
+struct ServerResponse: Decodable {
+    let count: Int
+    let servers: [VPNServer]
+}
 
-    private let countries: [(name: String, flag: String)] = [
-        ("France", "🇫🇷"),
-        ("Germany", "🇩🇪"),
-        ("Netherlands", "🇳🇱"),
-        ("United States", "🇺🇸"),
-        ("United Kingdom", "🇬🇧"),
-        ("Japan", "🇯🇵"),
-        ("Turkey", "🇹🇷"),
-        ("Poland", "🇵🇱"),
-        ("Spain", "🇪🇸"),
-        ("Italy", "🇮🇹")
-    ]
+struct VPNServer: Decodable, Identifiable {
+    let id: String
+    let country: String
+    let city: String
+    let status: String
+}
+
+struct CountriesView: View {
+    @State private var servers: [VPNServer] = []
+    @State private var selectedServer = ""
+    @State private var isLoading = true
+    @State private var errorMessage = ""
+
+    private let apiURL = "ВСТАВЬ_СЮДА_АДРЕС_WORKER/api/servers"
 
     var body: some View {
         NavigationStack {
             List {
-                Section("Choose your location") {
-                    ForEach(countries, id: \.name) { country in
+                if isLoading {
+                    ProgressView("Загрузка стран...")
+                } else if !errorMessage.isEmpty {
+                    Text(errorMessage)
+                        .foregroundColor(.red)
+                } else {
+                    ForEach(servers) { server in
                         Button {
-                            selectedCountry = country.name
+                            selectedServer = server.id
                         } label: {
                             HStack {
-                                Text(country.flag)
-                                    .font(.title2)
-
-                                Text(country.name)
-                                    .foregroundColor(.primary)
+                                VStack(alignment: .leading) {
+                                    Text(server.country)
+                                        .foregroundColor(.primary)
+                                    Text(server.city)
+                                        .font(.caption)
+                                        .foregroundColor(.secondary)
+                                }
 
                                 Spacer()
 
-                                if selectedCountry == country.name {
+                                Text(server.status == "active" ? "Доступен" : "Скоро")
+                                    .font(.caption)
+                                    .foregroundColor(server.status == "active" ? .green : .orange)
+
+                                if selectedServer == server.id {
                                     Image(systemName: "checkmark.circle.fill")
                                         .foregroundColor(.green)
                                 }
@@ -42,13 +57,30 @@ struct CountriesView: View {
                         }
                     }
                 }
-
-                Section {
-                    Text("Selected: \(selectedCountry)")
-                        .foregroundColor(.secondary)
-                }
             }
             .navigationTitle("VPN Locations")
+            .task {
+                await loadServers()
+            }
+        }
+    }
+
+    private func loadServers() async {
+        guard let url = URL(string: apiURL) else {
+            errorMessage = "Неверный адрес API"
+            isLoading = false
+            return
+        }
+
+        do {
+            let (data, _) = try await URLSession.shared.data(from: url)
+            let response = try JSONDecoder().decode(ServerResponse.self, from: data)
+            servers = response.servers
+            isLoading = false
+        } catch {
+            errorMessage = "Не удалось загрузить страны"
+            isLoading = false
         }
     }
 }
+
